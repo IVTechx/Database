@@ -1,0 +1,408 @@
+{
+  "info": {
+    "name": "Express Database CRUD Examples",
+    "description": "CRUD examples for PostgreSQL products, MongoDB students, and Redis posts. IDs are captured automatically after creation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "PostgreSQL - Products",
+      "item": [
+        {
+          "name": "Seed Sample Products",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/postgres/products/seed",
+              "host": ["{{baseUrl}}"],
+              "path": ["postgres", "products", "seed"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"USB-C Hub\",\n  \"category\": \"Electronics\",\n  \"price\": 39.99,\n  \"stock\": 25\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/postgres/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["postgres", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/postgres/products?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["postgres", "products"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/postgres/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["postgres", "products", "{{productId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 34.99,\n  \"stock\": 40\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/postgres/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["postgres", "products", "{{productId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/postgres/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["postgres", "products", "{{productId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MongoDB - Students",
+      "item": [
+        {
+          "name": "Seed Sample Students",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mongo/students/seed",
+              "host": ["{{baseUrl}}"],
+              "path": ["mongo", "students", "seed"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Liam Brown\",\n  \"age\": 21,\n  \"grade\": \"B\",\n  \"email\": \"liam.brown@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/mongo/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["mongo", "students"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mongo/students?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["mongo", "students"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mongo/students/{{studentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["mongo", "students", "{{studentId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": \"A\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/mongo/students/{{studentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["mongo", "students", "{{studentId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mongo/students/{{studentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["mongo", "students", "{{studentId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Redis - Posts",
+      "item": [
+        {
+          "name": "Seed Sample Posts",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/redis/posts/seed",
+              "host": ["{{baseUrl}}"],
+              "path": ["redis", "posts", "seed"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Holiday Hours\",\n  \"content\": \"The store closes at 5 PM on Friday.\",\n  \"author\": \"Olivia Smith\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/redis/posts",
+              "host": ["{{baseUrl}}"],
+              "path": ["redis", "posts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/redis/posts",
+              "host": ["{{baseUrl}}"],
+              "path": ["redis", "posts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Post By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/redis/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["redis", "posts", "{{postId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Holiday Hours\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/redis/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["redis", "posts", "{{postId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/redis/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["redis", "posts", "{{postId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Automatically capture IDs from create operations",
+          "const url = pm.request.url.toString();",
+          "const method = pm.request.method;",
+          "",
+          "if (method === 'POST') {",
+          "    const response = pm.response.json();",
+          "    if (url.includes('/postgres/products') && response && response.id) {",
+          "        pm.collectionVariables.set('productId', response.id);",
+          "        console.log('Captured productId:', response.id);",
+          "    }",
+          "    if (url.includes('/mongo/students') && response && response._id) {",
+          "        pm.collectionVariables.set('studentId', response._id);",
+          "        console.log('Captured studentId:', response._id);",
+          "    }",
+          "    if (url.includes('/redis/posts') && response && response.id) {",
+          "        pm.collectionVariables.set('postId', response.id);",
+          "        console.log('Captured postId:', response.id);",
+          "    }",
+          "}",
+          "",
+          "// Optional: after GET /products, you could set productId from first item if not set",
+          "if (method === 'GET' && url.includes('/postgres/products') && !pm.collectionVariables.get('productId')) {",
+          "    const response = pm.response.json();",
+          "    if (response.data && response.data.length > 0 && response.data[0].id) {",
+          "        pm.collectionVariables.set('productId', response.data[0].id);",
+          "        console.log('Set productId from list:', response.data[0].id);",
+          "    }",
+          "}",
+          "",
+          "if (method === 'GET' && url.includes('/mongo/students') && !pm.collectionVariables.get('studentId')) {",
+          "    const response = pm.response.json();",
+          "    if (response.data && response.data.length > 0 && response.data[0]._id) {",
+          "        pm.collectionVariables.set('studentId', response.data[0]._id);",
+          "        console.log('Set studentId from list:', response.data[0]._id);",
+          "    }",
+          "}",
+          "",
+          "if (method === 'GET' && url.includes('/redis/posts') && !pm.collectionVariables.get('postId')) {",
+          "    const response = pm.response.json();",
+          "    if (Array.isArray(response) && response.length > 0 && response[0].id) {",
+          "        pm.collectionVariables.set('postId', response[0].id);",
+          "        console.log('Set postId from list:', response[0].id);",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ]
+}
